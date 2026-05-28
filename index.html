@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Bruno Mawusse – Cybersecurity Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'prairie-night': '#091D2E',
+              'deep-sky': '#0E2D45',
+              'light-sky': '#163D58',
+              'canola': '#E8960A',
+              'canola-dark': '#C47D08',
+              'canola-light': '#F5B94A',
+              'chinook': '#2E7D9A',
+              'chinook-light': '#3A9DBF',
+              'horizon': '#FAFAF9',
+              'muted-blue': '#7EAABF',
+              'sage': '#4A7A58',
+              'footer-bg': '#050F1A',
+              'ms-blue': '#0078D4',
+            },
+            fontFamily: {
+              inter: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            borderRadius: {
+              card: '12px',
+              btn: '8px',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --prairie-night: #091D2E;
+        --deep-sky: #0E2D45;
+        --light-sky: #163D58;
+        --canola: #E8960A;
+        --canola-dark: #C47D08;
+        --canola-light: #F5B94A;
+        --chinook: #2E7D9A;
+        --horizon: #FAFAF9;
+        --muted-blue: #7EAABF;
+        --sage: #4A7A58;
+        --footer-bg: #050F1A;
+        --ms-blue: #0078D4;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; font-family: 'Inter', system-ui, sans-serif; }
+      body { background: var(--prairie-night); color: var(--horizon); overflow-x: hidden; }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: var(--prairie-night); }
+      ::-webkit-scrollbar-thumb { background: var(--chinook); border-radius: 4px; }
+
+      /* Fade-up animation */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Gold glow */
+      .gold-glow:hover {
+        box-shadow: 0 0 25px rgba(232, 150, 10, 0.3), 0 8px 32px rgba(232, 150, 10, 0.15);
+        transform: translateY(-4px);
+      }
+      .gold-glow { transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+      /* MS blue glow */
+      .ms-glow:hover {
+        box-shadow: 0 0 25px rgba(0, 120, 212, 0.35), 0 8px 32px rgba(0, 120, 212, 0.2);
+        transform: translateY(-4px);
+      }
+      .ms-glow { transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+      /* Particle container */
+      .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        animation: drift linear infinite;
+        opacity: 0;
+      }
+      @keyframes drift {
+        0% { opacity: 0; transform: translateY(0) translateX(0); }
+        10% { opacity: 0.8; }
+        90% { opacity: 0.8; }
+        100% { opacity: 0; transform: translateY(-100vh) translateX(50px); }
+      }
+
+      /* Logo pulse */
+      .logo-pulse {
+        animation: logoPulse 3s ease-in-out infinite;
+      }
+      @keyframes logoPulse {
+        0%, 100% { filter: drop-shadow(0 0 8px rgba(232, 150, 10, 0.3)); }
+        50% { filter: drop-shadow(0 0 20px rgba(232, 150, 10, 0.7)); }
+      }
+
+      /* Bounce arrow */
+      .bounce-arrow {
+        animation: bounceArrow 2s ease-in-out infinite;
+      }
+      @keyframes bounceArrow {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(12px); }
+      }
+
+      /* Nav shrink */
+      .nav-shrink { transition: padding 0.3s ease; }
+      .nav-shrunk { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+
+      /* Skill pill hover */
+      .skill-pill {
+        transition: all 0.25s ease;
+        cursor: default;
+      }
+      .skill-pill:hover {
+        background: var(--canola) !important;
+        color: var(--prairie-night) !important;
+        border-color: var(--canola) !important;
+      }
+
+      /* Active nav link */
+      .nav-link { position: relative; transition: color 0.25s ease; }
+      .nav-link.active { color: var(--canola); }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--canola);
+        transition: width 0.3s ease;
+      }
+      .nav-link.active::after { width: 100%; }
+
+      /* Lang pill */
+      .lang-pill {
+        transition: all 0.2s ease;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-pill.active {
+        background: var(--canola);
+        color: var(--prairie-night);
+        border-color: var(--canola);
+      }
+
+      /* Form inputs */
+      .form-input {
+        background: var(--deep-sky);
+        border: 1px solid var(--chinook);
+        border-radius: 8px;
+        color: var(--horizon);
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        width: 100%;
+        font-family: 'Inter', sans-serif;
+        transition: border-color 0.25s, box-shadow 0.25s;
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: var(--canola);
+        box-shadow: 0 0 0 3px rgba(232, 150, 10, 0.2);
+      }
+      .form-input::placeholder { color: var(--muted-blue); }
+      .form-input.error { border-color: #EF4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.15); }
+
+      /* Counter animation */
+      .counter { display: inline-block; }
+
+      /* Card left border accent */
+      .card-gold-border { border-left: 4px solid var(--canola); }
+      .card-ms-border { border-top: 4px solid var(--ms-blue); }
+      .card-gold-top { border-top: 4px solid var(--canola); }
+
+      /* Dashed placeholder card */
+      .placeholder-card {
+        border: 2px dashed var(--muted-blue);
+        opacity: 0.55;
+      }
+      .placeholder-card:hover { opacity: 0.75; }
+
+      /* Meridian Eye SVG */
+      .meridian-eye { max-width: 100%; height: auto; }
+
+      /* Section label */
+      .section-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--canola);
+      }
+
+      /* Print hidden */
+      @media print { .no-print { display: none; } }
+    </style>
+  </head>
+  <body data-id="0" class="font-inter">
+    <app-icon data-id="1" hidden data-icon="shield" data-palette="Dark"></app-icon>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav data-id="2" id="navbar-b7x1" class="fixed top-0 left-0 right-0 z-50 nav-shrink bg-prairie-night/95 backdrop-blur-md border-b border-deep-sky/60" style="padding-top:1rem;padding-bottom:1rem;">
+      <div data-id="3" class="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
+        <!-- Logo + Name -->
+        <a data-id="4" href="#hero-s2k9" class="flex items-center gap-3 no-underline">
+          <svg data-id="5" class="w-9 h-9 meridian-eye" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Meridian Eye Logo">
+            <ellipse data-id="6" cx="24" cy="24" rx="22" ry="13" stroke="#E8960A" stroke-width="2.5" fill="none"/>
+            <circle data-id="7" cx="24" cy="24" r="7" fill="#E8960A" opacity="0.9"/>
+            <circle data-id="8" cx="24" cy="24" r="3.5" fill="#091D2E"/>
+            <line data-id="9" x1="2" y1="24" x2="46" y2="24" stroke="#FAFAF9" stroke-width="0.7" opacity="0.4"/>
+            <line data-id="10" x1="6" y1="18" x2="42" y2="18" stroke="#FAFAF9" stroke-width="0.4" opacity="0.25"/>
+            <line data-id="11" x1="6" y1="30" x2="42" y2="30" stroke="#FAFAF9" stroke-width="0.4" opacity="0.25"/>
+          </svg>
+          <span data-id="12" class="text-horizon font-bold text-lg hidden sm:inline" data-en="Bruno Mawusse — Founder &amp; Owner" data-fr="Bruno Mawusse — Fondateur et propriétaire" data-es="Bruno Mawusse — Fundador y propietario">Bruno Mawusse — Founder &amp; Owner</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div data-id="13" class="hidden lg:flex items-center gap-6">
+          <a data-id="14" href="#hero-s2k9" class="nav-link text-sm text-muted-blue hover:text-horizon font-medium" data-section="hero-s2k9" data-en="Home" data-fr="Accueil" data-es="Inicio">Home</a>
+          <a data-id="15" href="#about-a3m2" class="nav-link text-sm text-muted-blue hover:text-horizon font-medium" data-section="about-a3m2" data-en="About" data-fr="À propos" data-es="Sobre mí">About</a>
+          <a data-id="16" href="#services-s4v8" class="nav-link text-sm text-muted-blue hover:text-horizon font-medium" data-section="services-s4v8" data-en="Services" data-fr="Services" data-es="Servicios">Services</a>
+          <a data-id="17" href="#certs-c5j3" class="nav-link text-sm text-muted-blue hover:text-horizon font-medium" data-section="certs-c5j3" data-en="Certifications" data-fr="Certifications" data-es="Certificaciones">Certifications</a>
+          <a data-id="18" href="#projects-p7r1" class="nav-link text-sm text-muted-blue hover:text-horizon font-medium" data-section="projects-p7r1" data-en="Projects" data-fr="Mandats" data-es="Proyectos">Projects</a>
+          <a data-id="19" href="#contact-c9q5" class="nav-link text-sm text-muted-blue hover:text-horizon font-medium" data-section="contact-c9q5" data-en="Contact" data-fr="Contact" data-es="Contacto">Contact</a>
+        </div>
+
+        <!-- Right side: Lang toggle + CTA + Hamburger -->
+        <div data-id="20" class="flex items-center gap-3">
+          <!-- Language Toggle -->
+          <div data-id="21" class="hidden md:flex items-center gap-1 bg-deep-sky rounded-full p-1">
+            <button data-id="22" class="lang-pill text-xs font-semibold px-3 py-1.5 rounded-full border border-canola/40 text-horizon active" data-lang="en">EN</button>
+            <button data-id="23" class="lang-pill text-xs font-semibold px-3 py-1.5 rounded-full border border-muted-blue/40 text-muted-blue" data-lang="fr">FR</button>
+            <button data-id="24" class="lang-pill text-xs font-semibold px-3 py-1.5 rounded-full border border-muted-blue/40 text-muted-blue" data-lang="es">ES</button>
+          </div>
+          <!-- Book a Call CTA -->
+          <a data-id="25" href="#contact-c9q5" id="nav-cta-b1k4" class="hidden sm:inline-flex items-center gap-2 bg-canola hover:bg-canola-dark text-prairie-night font-semibold text-sm px-5 py-2.5 rounded-btn transition-colors">
+            <span data-id="26" data-en="Book a Call" data-fr="Réserver un appel" data-es="Reservar llamada">Book a Call</span>
+          </a>
+          <!-- Mobile Hamburger -->
+          <button data-id="27" id="mobile-menu-btn-h3x8" class="lg:hidden p-2 text-horizon hover:text-canola transition-colors" aria-label="Open menu">
+            <i data-id="28" data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div data-id="29" id="mobile-menu-m4y7" class="hidden fixed inset-0 bg-prairie-night/98 backdrop-blur-lg z-[60] flex flex-col p-6">
+      <div data-id="30" class="flex justify-between items-center mb-10">
+        <span data-id="31" class="text-horizon font-bold text-lg" data-en="Bruno Mawusse — Founder &amp; Owner" data-fr="Bruno Mawusse — Fondateur et propriétaire" data-es="Bruno Mawusse — Fundador y propietario">Bruno Mawusse — Founder &amp; Owner</span>
+        <button data-id="32" id="mobile-menu-close-c2r5" class="p-2 text-horizon hover:text-canola" aria-label="Close menu">
+          <i data-id="33" data-lucide="x" class="w-7 h-7"></i>
+        </button>
+      </div>
+      <div data-id="34" class="flex flex-col gap-6 text-xl">
+        <a data-id="35" href="#hero-s2k9" class="mobile-nav-link text-horizon hover:text-canola font-medium transition-colors" data-en="Home" data-fr="Accueil" data-es="Inicio">Home</a>
+        <a data-id="36" href="#about-a3m2" class="mobile-nav-link text-horizon hover:text-canola font-medium transition-colors" data-en="About" data-fr="À propos" data-es="Sobre mí">About</a>
+        <a data-id="37" href="#services-s4v8" class="mobile-nav-link text-horizon hover:text-canola font-medium transition-colors" data-en="Services" data-fr="Services" data-es="Servicios">Services</a>
+        <a data-id="38" href="#certs-c5j3" class="mobile-nav-link text-horizon hover:text-canola font-medium transition-colors" data-en="Certifications" data-fr="Certifications" data-es="Certificaciones">Certifications</a>
+        <a data-id="39" href="#projects-p7r1" class="mobile-nav-link text-horizon hover:text-canola font-medium transition-colors" data-en="Projects" data-fr="Mandats" data-es="Proyectos">Projects</a>
+        <a data-id="40" href="#contact-c9q5" class="mobile-nav-link text-horizon hover:text-canola font-medium transition-colors" data-en="Contact" data-fr="Contact" data-es="Contacto">Contact</a>
+      </div>
+      <div data-id="41" class="flex items-center gap-2 mt-8">
+        <button data-id="42" class="lang-pill-mobile text-sm font-semibold px-4 py-2 rounded-full border border-canola/40 text-horizon active" data-lang="en">EN</button>
+        <button data-id="43" class="lang-pill-mobile text-sm font-semibold px-4 py-2 rounded-full border border-muted-blue/40 text-muted-blue" data-lang="fr">FR</button>
+        <button data-id="44" class="lang-pill-mobile text-sm font-semibold px-4 py-2 rounded-full border border-muted-blue/40 text-muted-blue" data-lang="es">ES</button>
+      </div>
+      <a data-id="45" href="#contact-c9q5" class="mt-6 inline-flex items-center justify-center gap-2 bg-canola hover:bg-canola-dark text-prairie-night font-semibold text-base px-6 py-3 rounded-btn transition-colors mobile-nav-link">
+        <span data-id="46" data-en="Book a Call" data-fr="Réserver un appel" data-es="Reservar llamada">Book a Call</span>
+      </a>
+    </div>
+
+    <main data-id="47">
+      <!-- ===== HERO ===== -->
+      <section data-id="48" id="hero-s2k9" class="relative min-h-screen flex items-center justify-center" style="background: linear-gradient(180deg, #091D2E 0%, #0E2D45 100%);">
+        <div data-id="49" class="particles" id="particle-container-p1k3"></div>
+        <div data-id="50" class="relative z-10 max-w-4xl mx-auto px-5 text-center pt-24 pb-20">
+          <!-- Eyebrow -->
+          <div data-id="51" class="fade-up inline-flex items-center gap-2 border border-canola/50 rounded-full px-5 py-2 mb-8 bg-canola/5">
+            <span data-id="52" class="text-sm font-medium text-canola" data-en="🛡️ Founder &amp; Owner — Prairie Sentinel Cybersecurity | Calgary &amp; Airdrie, Alberta" data-fr="🛡️ Fondateur et propriétaire — Prairie Sentinel Cybersecurity | Calgary et Airdrie, Alberta" data-es="🛡️ Fundador y propietario — Prairie Sentinel Cybersecurity | Calgary y Airdrie, Alberta">🛡️ Founder &amp; Owner — Prairie Sentinel Cybersecurity | Calgary &amp; Airdrie, Alberta</span>
+          </div>
+
+          <!-- H1 -->
+          <h1 data-id="53" class="fade-up text-4xl sm:text-5xl md:text-7xl font-black text-horizon mb-4 tracking-tight">Bruno Mawusse</h1>
+
+          <!-- Subtitle -->
+          <p data-id="54" class="fade-up text-xl sm:text-2xl md:text-3xl font-semibold text-canola mb-6" data-en="Founder &amp; Owner — Prairie Sentinel Cybersecurity" data-fr="Fondateur et propriétaire, Prairie Sentinel Cybersecurity" data-es="Fundador y propietario, Prairie Sentinel Cybersecurity">Founder &amp; Owner — Prairie Sentinel Cybersecurity</p>
+
+          <!-- Body -->
+          <p data-id="55" class="fade-up text-base sm:text-lg text-muted-blue max-w-2xl mx-auto mb-10 leading-relaxed" data-en="I help Alberta businesses identify vulnerabilities, strengthen defences, and stay ahead of threats — personally delivered, no handoffs." data-fr="J'aide les entreprises albertaines à identifier leurs vulnérabilités, renforcer leurs défenses et garder une longueur d'avance sur les menaces — livré personnellement, sans transferts." data-es="Ayudo a empresas de Alberta a identificar vulnerabilidades, fortalecer sus defensas y mantenerse adelante de las amenazas — entregado personalmente, sin transferencias.">I help Alberta businesses identify vulnerabilities, strengthen defences, and stay ahead of threats — personally delivered, no handoffs.</p>
+
+          <!-- CTAs -->
+          <div data-id="56" class="fade-up flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+            <a data-id="57" href="#contact-c9q5" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-canola hover:bg-canola-dark text-prairie-night font-bold text-base px-8 py-4 rounded-btn transition-colors min-h-[48px]">
+              <span data-id="58" data-en="Book a Free Discovery Call" data-fr="Réserver un appel gratuit" data-es="Reservar una llamada gratuita">Book a Free Discovery Call</span>
+            </a>
+            <a data-id="59" href="#services-s4v8" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-horizon/60 hover:border-canola text-horizon hover:text-canola font-semibold text-base px-8 py-4 rounded-btn transition-colors min-h-[48px]">
+              <span data-id="60" data-en="View My Services" data-fr="Voir mes services" data-es="Ver mis servicios">View My Services</span>
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div data-id="61" class="fade-up flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10">
+            <div data-id="62" class="text-center">
+              <div data-id="63" class="text-3xl font-black text-canola mb-1"><span data-id="64" class="counter" data-target="6">0</span></div>
+              <div data-id="65" class="text-sm text-muted-blue" data-en="Core Services" data-fr="Services essentiels" data-es="Servicios principales">Core Services</div>
+            </div>
+            <div data-id="66" class="hidden sm:block w-px h-10 bg-muted-blue/30"></div>
+            <div data-id="67" class="text-center">
+              <div data-id="68" class="text-3xl font-black text-canola mb-1"><span data-id="69" class="counter" data-target="3">0</span></div>
+              <div data-id="70" class="text-sm text-muted-blue" data-en="Languages (EN · FR · ES)" data-fr="Langues (EN · FR · ES)" data-es="Idiomas (EN · FR · ES)">Languages (EN · FR · ES)</div>
+            </div>
+            <div data-id="71" class="hidden sm:block w-px h-10 bg-muted-blue/30"></div>
+            <div data-id="72" class="text-center">
+              <div data-id="73" class="text-2xl font-black text-canola mb-1">📍</div>
+              <div data-id="74" class="text-sm text-muted-blue">Calgary &amp; Airdrie, AB</div>
+            </div>
+            <div data-id="75" class="hidden sm:block w-px h-10 bg-muted-blue/30"></div>
+            <div data-id="76" class="text-center">
+              <div data-id="77" class="text-2xl font-black text-canola mb-1">🏢</div>
+              <div data-id="78" class="text-sm text-muted-blue" data-en="Founded 2026" data-fr="Fondée en 2026" data-es="Fundada en 2026">Founded 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div data-id="79" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 bounce-arrow">
+          <i data-id="80" data-lucide="chevron-down" class="w-7 h-7 text-canola/60"></i>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ===== -->
+      <section data-id="81" id="about-a3m2" class="py-20 md:py-28 bg-deep-sky">
+        <div data-id="82" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="83" class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+            <!-- Left: Text -->
+            <div data-id="84" class="flex-1 fade-up">
+              <p data-id="85" class="section-label mb-3" data-en="About Me" data-fr="À propos" data-es="Sobre mí">About Me</p>
+              <h2 data-id="86" class="text-3xl md:text-4xl font-bold text-horizon mb-6" data-en="Hi, I'm Bruno." data-fr="Bonjour, je suis Bruno." data-es="Hola, soy Bruno.">Hi, I'm Bruno.</h2>
+              <p data-id="87" class="text-muted-blue leading-relaxed mb-4" data-en="I'm Bruno Mawusse — Founder &amp; Owner of Prairie Sentinel Cybersecurity, based in Airdrie and Calgary, Alberta. I built Prairie Sentinel to give Alberta businesses direct access to serious cybersecurity expertise. I work directly with every client: no account managers, no junior staff handoffs. Every assessment, every report, every training session — personally delivered by me." data-fr="Je suis Bruno Mawusse — Fondateur et propriétaire de Prairie Sentinel Cybersecurity, basé à Airdrie et Calgary, Alberta. J'ai fondé Prairie Sentinel pour donner aux entreprises albertaines un accès direct à une expertise sérieuse en cybersécurité. Je travaille directement avec chaque client : pas de gestionnaires de comptes, pas de transferts à des juniors. Chaque évaluation, chaque rapport, chaque formation — livrés personnellement par moi." data-es="Soy Bruno Mawusse — Fundador y propietario de Prairie Sentinel Cybersecurity, con base en Airdrie y Calgary, Alberta. Fundé Prairie Sentinel para dar a las empresas de Alberta acceso directo a experiencia real en ciberseguridad. Trabajo directamente con cada cliente: sin gerentes de cuentas, sin transferencias a personal junior. Cada evaluación, cada informe, cada capacitación — entregados personalmente por mí.">I'm Bruno Mawusse — Founder &amp; Owner of Prairie Sentinel Cybersecurity, based in Airdrie and Calgary, Alberta. I built Prairie Sentinel to give Alberta businesses direct access to serious cybersecurity expertise. I work directly with every client: no account managers, no junior staff handoffs. Every assessment, every report, every training session — personally delivered by me.</p>
+              <p data-id="88" class="text-muted-blue leading-relaxed mb-4" data-en="My background spans vulnerability assessment, penetration testing, cloud security hardening, security awareness training, incident response readiness, and compliance consulting. I bring the same rigour to a 20-person professional services firm as I would to an enterprise engagement." data-fr="Mon expérience couvre l'évaluation des vulnérabilités, les tests d'intrusion, le renforcement de la sécurité infonuagique, la formation en sensibilisation à la sécurité, la préparation à la réponse aux incidents et le conseil en conformité. J'apporte la même rigueur à un cabinet de 20 personnes qu'à un mandat d'envergure." data-es="Mi experiencia abarca evaluación de vulnerabilidades, pruebas de penetración, refuerzo de seguridad en la nube, capacitación en concientización sobre seguridad, preparación para respuesta a incidentes y consultoría de cumplimiento. Aporto el mismo rigor a una firma de 20 personas que a un compromiso empresarial.">My background spans vulnerability assessment, penetration testing, cloud security hardening, security awareness training, incident response readiness, and compliance consulting. I bring the same rigour to a 20-person professional services firm as I would to an enterprise engagement.</p>
+              <p data-id="89" class="text-muted-blue leading-relaxed mb-8" data-en="Services delivered in English, French, and Spanish." data-fr="Services offerts en anglais, français et espagnol." data-es="Servicios disponibles en inglés, francés y español.">Services delivered in English, French, and Spanish.</p>
+
+              <!-- Contact badges -->
+              <div data-id="90" class="flex flex-wrap gap-3">
+                <div data-id="91" class="flex items-center gap-2 bg-light-sky/60 rounded-full px-4 py-2 text-sm text-horizon">
+                  <i data-id="92" data-lucide="map-pin" class="w-4 h-4 text-canola"></i>
+                  <span data-id="93">Calgary &amp; Airdrie, AB</span>
+                </div>
+                <div data-id="94" class="flex items-center gap-2 bg-light-sky/60 rounded-full px-4 py-2 text-sm text-horizon">
+                  <i data-id="95" data-lucide="phone" class="w-4 h-4 text-canola"></i>
+                  <span data-id="96">(403) 903-7768</span>
+                </div>
+                <div data-id="97" class="flex items-center gap-2 bg-light-sky/60 rounded-full px-4 py-2 text-sm text-horizon">
+                  <i data-id="98" data-lucide="mail" class="w-4 h-4 text-canola"></i>
+                  <span data-id="99">info@prairiesentinel.ca</span>
+                </div>
+                <div data-id="100" class="flex items-center gap-2 bg-light-sky/60 rounded-full px-4 py-2 text-sm text-horizon">
+                  <i data-id="101" data-lucide="globe" class="w-4 h-4 text-canola"></i>
+                  <span data-id="102">www.prairiesentinel.ca</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Visual Card -->
+            <div data-id="103" class="flex-shrink-0 w-full lg:w-[380px] fade-up">
+              <div data-id="104" class="relative bg-prairie-night rounded-card p-8 border border-canola/30 text-center" style="box-shadow: 0 0 40px rgba(232,150,10,0.08);">
+                <!-- Animated glow border -->
+                <div data-id="105" class="absolute inset-0 rounded-card" style="box-shadow: inset 0 0 30px rgba(232,150,10,0.06);"></div>
+                <!-- Large Meridian Eye SVG -->
+                <svg data-id="106" class="w-32 h-32 mx-auto mb-6 logo-pulse meridian-eye" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Prairie Sentinel Cybersecurity Logo">
+                  <ellipse data-id="107" cx="60" cy="60" rx="54" ry="32" stroke="#E8960A" stroke-width="3" fill="none"/>
+                  <ellipse data-id="108" cx="60" cy="60" rx="36" ry="20" stroke="#E8960A" stroke-width="1.5" fill="none" opacity="0.4"/>
+                  <circle data-id="109" cx="60" cy="60" r="16" fill="#E8960A" opacity="0.85"/>
+                  <circle data-id="110" cx="60" cy="60" r="8" fill="#091D2E"/>
+                  <circle data-id="111" cx="60" cy="60" r="4" fill="#E8960A" opacity="0.5"/>
+                  <line data-id="112" x1="6" y1="60" x2="114" y2="60" stroke="#FAFAF9" stroke-width="0.8" opacity="0.3"/>
+                  <line data-id="113" x1="14" y1="48" x2="106" y2="48" stroke="#FAFAF9" stroke-width="0.5" opacity="0.15"/>
+                  <line data-id="114" x1="14" y1="72" x2="106" y2="72" stroke="#FAFAF9" stroke-width="0.5" opacity="0.15"/>
+                  <line data-id="115" x1="22" y1="38" x2="98" y2="38" stroke="#FAFAF9" stroke-width="0.3" opacity="0.1"/>
+                  <line data-id="116" x1="22" y1="82" x2="98" y2="82" stroke="#FAFAF9" stroke-width="0.3" opacity="0.1"/>
+                </svg>
+                <h3 data-id="117" class="text-xl font-bold text-horizon mb-2">Prairie Sentinel</h3>
+                <p data-id="118" class="text-muted-blue text-sm mb-5">Cybersecurity</p>
+                <div data-id="119" class="flex items-center justify-center gap-4 text-sm font-semibold">
+                  <span data-id="120" class="text-horizon">EN</span>
+                  <span data-id="121" class="text-canola">·</span>
+                  <span data-id="122" class="text-horizon">FR</span>
+                  <span data-id="123" class="text-canola">·</span>
+                  <span data-id="124" class="text-horizon">ES</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SERVICES ===== -->
+      <section data-id="125" id="services-s4v8" class="py-20 md:py-28 bg-prairie-night">
+        <div data-id="126" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="127" class="text-center mb-14 fade-up">
+            <p data-id="128" class="section-label mb-3" data-en="Services" data-fr="Services" data-es="Servicios">Services</p>
+            <h2 data-id="129" class="text-3xl md:text-4xl font-bold text-horizon mb-4" data-en="What I Do" data-fr="Ce que je fais" data-es="Lo que hago">What I Do</h2>
+            <p data-id="130" class="text-muted-blue max-w-xl mx-auto" data-en="Six core cybersecurity services — fixed scope, flat fees, no billing surprises." data-fr="Six services essentiels en cybersécurité — portée définie, honoraires forfaitaires, sans surprises." data-es="Seis servicios principales de ciberseguridad — alcance fijo, tarifas planas, sin sorpresas de facturación.">Six core cybersecurity services — fixed scope, flat fees, no billing surprises.</p>
+          </div>
+
+          <div data-id="131" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Service 1 -->
+            <div data-id="132" class="fade-up gold-glow bg-deep-sky rounded-card p-6 md:p-8 card-gold-border">
+              <div data-id="133" class="text-4xl mb-4">🔍</div>
+              <h3 data-id="134" class="text-xl font-bold text-horizon mb-3" data-en="Vulnerability Assessment" data-fr="Évaluation des vulnérabilités" data-es="Evaluación de vulnerabilidades">Vulnerability Assessment</h3>
+              <p data-id="135" class="text-muted-blue leading-relaxed text-sm" data-en="I identify weaknesses across your network, systems, and applications before attackers do. Prioritized report with risk ratings and specific remediation steps." data-fr="J'identifie les faiblesses de votre réseau, systèmes et applications avant les attaquants. Rapport priorisé avec cotes de risque et étapes de remédiation précises." data-es="Identifico debilidades en su red, sistemas y aplicaciones antes que los atacantes. Informe priorizado con calificaciones de riesgo y pasos de remediación.">I identify weaknesses across your network, systems, and applications before attackers do. Prioritized report with risk ratings and specific remediation steps.</p>
+            </div>
+
+            <!-- Service 2 -->
+            <div data-id="136" class="fade-up gold-glow bg-deep-sky rounded-card p-6 md:p-8 card-gold-border">
+              <div data-id="137" class="text-4xl mb-4">🎯</div>
+              <h3 data-id="138" class="text-xl font-bold text-horizon mb-3" data-en="Penetration Testing" data-fr="Test d'intrusion" data-es="Pruebas de penetración">Penetration Testing</h3>
+              <p data-id="139" class="text-muted-blue leading-relaxed text-sm" data-en="I simulate real-world attacks against your network, web applications, and infrastructure to validate that your defences hold under genuine adversarial pressure." data-fr="Je simule des attaques réelles contre votre réseau, applications web et infrastructure pour valider que vos défenses résistent à une pression adversariale réelle." data-es="Simulo ataques reales contra su red, aplicaciones web e infraestructura para validar que sus defensas resisten una presión adversarial genuina.">I simulate real-world attacks against your network, web applications, and infrastructure to validate that your defences hold under genuine adversarial pressure.</p>
+            </div>
+
+            <!-- Service 3 -->
+            <div data-id="140" class="fade-up gold-glow bg-deep-sky rounded-card p-6 md:p-8 card-gold-border">
+              <div data-id="141" class="text-4xl mb-4">☁️</div>
+              <h3 data-id="142" class="text-xl font-bold text-horizon mb-3" data-en="Cloud Security Setup" data-fr="Configuration de la sécurité infonuagique" data-es="Configuración de seguridad en la nube">Cloud Security Setup</h3>
+              <p data-id="143" class="text-muted-blue leading-relaxed text-sm" data-en="I audit and harden your AWS, Azure, or GCP environment — fixing misconfigurations, enforcing least-privilege access, securing your cloud posture from day one." data-fr="J'audite et renforce votre environnement AWS, Azure ou GCP — corrigeant les erreurs de configuration et appliquant le principe du moindre privilège." data-es="Audito y refuerzo su entorno AWS, Azure o GCP — corrigiendo configuraciones incorrectas y aplicando el principio de mínimo privilegio.">I audit and harden your AWS, Azure, or GCP environment — fixing misconfigurations, enforcing least-privilege access, securing your cloud posture from day one.</p>
+            </div>
+
+            <!-- Service 4 -->
+            <div data-id="144" class="fade-up gold-glow bg-deep-sky rounded-card p-6 md:p-8 card-gold-border">
+              <div data-id="145" class="text-4xl mb-4">🧠</div>
+              <h3 data-id="146" class="text-xl font-bold text-horizon mb-3" data-en="Security Awareness Training" data-fr="Formation en sensibilisation à la sécurité" data-es="Capacitación en concientización sobre seguridad">Security Awareness Training</h3>
+              <p data-id="147" class="text-muted-blue leading-relaxed text-sm" data-en="Your people are your most targeted attack surface. I deliver phishing simulations, real-scenario workshops, and policy walkthroughs that actually change behaviour." data-fr="Vos employés sont votre surface d'attaque la plus ciblée. Je dispense des simulations de phishing, ateliers et révisions de politiques qui changent réellement les comportements." data-es="Su personal es su superficie de ataque más vulnerada. Ofrezco simulaciones de phishing, talleres y revisiones de políticas que realmente cambian comportamientos.">Your people are your most targeted attack surface. I deliver phishing simulations, real-scenario workshops, and policy walkthroughs that actually change behaviour.</p>
+            </div>
+
+            <!-- Service 5 -->
+            <div data-id="148" class="fade-up gold-glow bg-deep-sky rounded-card p-6 md:p-8 card-gold-border">
+              <div data-id="149" class="text-4xl mb-4">🚨</div>
+              <h3 data-id="150" class="text-xl font-bold text-horizon mb-3" data-en="Incident Response Readiness" data-fr="Préparation à la réponse aux incidents" data-es="Preparación para respuesta a incidentes">Incident Response Readiness</h3>
+              <p data-id="151" class="text-muted-blue leading-relaxed text-sm" data-en="I help you build the playbooks, contacts, and procedures your team needs to respond effectively when an incident hits — not scramble." data-fr="Je vous aide à bâtir les manuels, contacts et procédures dont votre équipe a besoin pour réagir efficacement lors d'un incident." data-es="Le ayudo a construir los manuales, contactos y procedimientos que su equipo necesita para responder eficazmente cuando ocurra un incidente.">I help you build the playbooks, contacts, and procedures your team needs to respond effectively when an incident hits — not scramble.</p>
+            </div>
+
+            <!-- Service 6 -->
+            <div data-id="152" class="fade-up gold-glow bg-deep-sky rounded-card p-6 md:p-8 card-gold-border">
+              <div data-id="153" class="text-4xl mb-4">📋</div>
+              <h3 data-id="154" class="text-xl font-bold text-horizon mb-3" data-en="Compliance Consulting" data-fr="Conseil en conformité" data-es="Consultoría de cumplimiento normativo">Compliance Consulting</h3>
+              <p data-id="155" class="text-muted-blue leading-relaxed text-sm" data-en="I guide you through PIPEDA, Alberta PIPA, and industry-specific frameworks — turning regulatory requirements into practical, implemented controls." data-fr="Je vous guide à travers la LPRPDE, la PIPA albertaine et les cadres sectoriels — transformant les exigences réglementaires en contrôles pratiques." data-es="Le guío a través de PIPEDA, PIPA de Alberta y marcos sectoriales — convirtiendo los requisitos regulatorios en controles prácticos implementados.">I guide you through PIPEDA, Alberta PIPA, and industry-specific frameworks — turning regulatory requirements into practical, implemented controls.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CERTIFICATIONS ===== -->
+      <section data-id="156" id="certs-c5j3" class="py-20 md:py-28 bg-deep-sky">
+        <div data-id="157" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="158" class="text-center mb-14 fade-up">
+            <p data-id="159" class="section-label mb-3" data-en="Credentials" data-fr="Accréditations" data-es="Credenciales">Credentials</p>
+            <h2 data-id="160" class="text-3xl md:text-4xl font-bold text-horizon mb-4" data-en="Certifications &amp; Credentials" data-fr="Certifications et accréditations" data-es="Certificaciones y credenciales">Certifications &amp; Credentials</h2>
+            <p data-id="161" class="text-muted-blue max-w-xl mx-auto" data-en="Verified credentials backing every engagement." data-fr="Accréditations vérifiées appuyant chaque mandat." data-es="Credenciales verificadas que respaldan cada encargo.">Verified credentials backing every engagement.</p>
+          </div>
+
+          <div data-id="162" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- SC-900 Card (Featured) -->
+            <div data-id="163" class="fade-up ms-glow bg-prairie-night rounded-card p-6 card-ms-border sm:col-span-2 lg:col-span-1">
+              <div data-id="164" class="flex items-start gap-4 mb-4">
+                <div data-id="165" class="w-14 h-14 rounded-card flex items-center justify-center text-white font-black text-lg flex-shrink-0" style="background: linear-gradient(135deg, #0078D4, #00BCF2);">
+                  SC
+                </div>
+                <div data-id="166" class="flex-1">
+                  <h3 data-id="167" class="text-lg font-bold text-horizon">SC-900</h3>
+                  <p data-id="168" class="text-canola text-sm font-medium">Microsoft</p>
+                </div>
+                <span data-id="169" class="inline-flex items-center gap-1 bg-sage/20 text-sage text-xs font-semibold px-3 py-1 rounded-full border border-sage/40">✅ Active</span>
+              </div>
+              <p data-id="170" class="text-sm text-horizon font-medium mb-2">Microsoft Security, Compliance, and Identity Fundamentals</p>
+              <p data-id="171" class="text-xs text-muted-blue leading-relaxed mb-3" data-en="Validates foundational knowledge of security, compliance, and identity concepts and related Microsoft cloud-based solutions." data-fr="Valide les connaissances fondamentales en sécurité, conformité et identité ainsi que les solutions cloud Microsoft associées." data-es="Valida el conocimiento fundamental de conceptos de seguridad, cumplimiento e identidad y las soluciones basadas en la nube de Microsoft relacionadas.">Validates foundational knowledge of security, compliance, and identity concepts and related Microsoft cloud-based solutions.</p>
+              <p data-id="172" class="text-xs text-muted-blue">2026</p>
+            </div>
+
+            <!-- Placeholder cert 2 -->
+            <div data-id="173" class="fade-up bg-prairie-night rounded-card p-6 placeholder-card card-gold-top">
+              <div data-id="174" class="flex items-start gap-4 mb-4">
+                <div data-id="175" class="w-14 h-14 rounded-card flex items-center justify-center text-canola text-2xl flex-shrink-0 border-2 border-dashed border-canola/40">➕</div>
+                <div data-id="176" class="flex-1">
+                  <h3 data-id="177" class="text-lg font-bold text-horizon" data-en="Add Your Next Certification" data-fr="Ajoutez votre prochaine certification" data-es="Agregue su próxima certificación">Add Your Next Certification</h3>
+                  <p data-id="178" class="text-muted-blue text-sm">e.g., CompTIA, OSCP, CISSP, CISM...</p>
+                </div>
+              </div>
+              <span data-id="179" class="inline-flex items-center gap-1 bg-muted-blue/10 text-muted-blue text-xs font-semibold px-3 py-1 rounded-full border border-muted-blue/30" data-en="Coming Soon" data-fr="Bientôt" data-es="Próximamente">Coming Soon</span>
+              <p data-id="180" class="text-xs text-muted-blue leading-relaxed mt-3" data-en="Your certification roadmap continues here." data-fr="Votre feuille de route de certification continue ici." data-es="Su hoja de ruta de certificación continúa aquí.">Your certification roadmap continues here.</p>
+            </div>
+
+            <!-- Placeholder 3-6 -->
+            <div data-id="181" class="fade-up bg-prairie-night rounded-card p-6 placeholder-card card-gold-top flex items-center justify-center min-h-[180px]">
+              <div data-id="182" class="text-center">
+                <div data-id="183" class="w-12 h-12 mx-auto rounded-card flex items-center justify-center text-muted-blue text-xl border-2 border-dashed border-muted-blue/30 mb-3">➕</div>
+                <p data-id="184" class="text-xs text-muted-blue" data-en="Future Certification" data-fr="Certification future" data-es="Certificación futura">Future Certification</p>
+              </div>
+            </div>
+            <div data-id="185" class="fade-up bg-prairie-night rounded-card p-6 placeholder-card card-gold-top flex items-center justify-center min-h-[180px]">
+              <div data-id="186" class="text-center">
+                <div data-id="187" class="w-12 h-12 mx-auto rounded-card flex items-center justify-center text-muted-blue text-xl border-2 border-dashed border-muted-blue/30 mb-3">➕</div>
+                <p data-id="188" class="text-xs text-muted-blue" data-en="Future Certification" data-fr="Certification future" data-es="Certificación futura">Future Certification</p>
+              </div>
+            </div>
+            <div data-id="189" class="fade-up bg-prairie-night rounded-card p-6 placeholder-card card-gold-top flex items-center justify-center min-h-[180px]">
+              <div data-id="190" class="text-center">
+                <div data-id="191" class="w-12 h-12 mx-auto rounded-card flex items-center justify-center text-muted-blue text-xl border-2 border-dashed border-muted-blue/30 mb-3">➕</div>
+                <p data-id="192" class="text-xs text-muted-blue" data-en="Future Certification" data-fr="Certification future" data-es="Certificación futura">Future Certification</p>
+              </div>
+            </div>
+            <div data-id="193" class="fade-up bg-prairie-night rounded-card p-6 placeholder-card card-gold-top flex items-center justify-center min-h-[180px]">
+              <div data-id="194" class="text-center">
+                <div data-id="195" class="w-12 h-12 mx-auto rounded-card flex items-center justify-center text-muted-blue text-xl border-2 border-dashed border-muted-blue/30 mb-3">➕</div>
+                <p data-id="196" class="text-xs text-muted-blue" data-en="Future Certification" data-fr="Certification future" data-es="Certificación futura">Future Certification</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SKILLS & TOOLS ===== -->
+      <section data-id="197" id="skills-s6t4" class="py-20 md:py-28 bg-light-sky">
+        <div data-id="198" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="199" class="text-center mb-14 fade-up">
+            <p data-id="200" class="section-label mb-3" data-en="Expertise" data-fr="Expertise" data-es="Experiencia">Expertise</p>
+            <h2 data-id="201" class="text-3xl md:text-4xl font-bold text-horizon mb-4" data-en="Technical Skills &amp; Tools" data-fr="Compétences techniques et outils" data-es="Habilidades técnicas y herramientas">Technical Skills &amp; Tools</h2>
+          </div>
+
+          <div data-id="202" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Offensive Security -->
+            <div data-id="203" class="fade-up">
+              <h3 data-id="204" class="text-lg font-bold text-canola mb-4 flex items-center gap-2">
+                <i data-id="205" data-lucide="swords" class="w-5 h-5"></i>
+                <span data-id="206" data-en="Offensive Security" data-fr="Sécurité offensive" data-es="Seguridad ofensiva">Offensive Security</span>
+              </h3>
+              <div data-id="207" class="flex flex-wrap gap-2">
+                <span data-id="208" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Penetration Testing</span>
+                <span data-id="209" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Vulnerability Scanning</span>
+                <span data-id="210" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Network Enumeration</span>
+                <span data-id="211" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Web App Testing</span>
+                <span data-id="212" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Social Engineering</span>
+                <span data-id="213" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Phishing Simulations</span>
+              </div>
+            </div>
+
+            <!-- Cloud & Infrastructure -->
+            <div data-id="214" class="fade-up">
+              <h3 data-id="215" class="text-lg font-bold text-canola mb-4 flex items-center gap-2">
+                <i data-id="216" data-lucide="cloud" class="w-5 h-5"></i>
+                <span data-id="217" data-en="Cloud &amp; Infrastructure" data-fr="Cloud et infrastructure" data-es="Nube e infraestructura">Cloud &amp; Infrastructure</span>
+              </h3>
+              <div data-id="218" class="flex flex-wrap gap-2">
+                <span data-id="219" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">AWS Security</span>
+                <span data-id="220" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Azure Security</span>
+                <span data-id="221" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">GCP Security</span>
+                <span data-id="222" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">IAM &amp; Least Privilege</span>
+                <span data-id="223" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Cloud Configuration Audit</span>
+                <span data-id="224" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Zero Trust Architecture</span>
+              </div>
+            </div>
+
+            <!-- Compliance & Governance -->
+            <div data-id="225" class="fade-up">
+              <h3 data-id="226" class="text-lg font-bold text-canola mb-4 flex items-center gap-2">
+                <i data-id="227" data-lucide="scale" class="w-5 h-5"></i>
+                <span data-id="228" data-en="Compliance &amp; Governance" data-fr="Conformité et gouvernance" data-es="Cumplimiento y gobernanza">Compliance &amp; Governance</span>
+              </h3>
+              <div data-id="229" class="flex flex-wrap gap-2">
+                <span data-id="230" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">PIPEDA</span>
+                <span data-id="231" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Alberta PIPA</span>
+                <span data-id="232" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">NIST CSF 2.0</span>
+                <span data-id="233" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">ISO 27001</span>
+                <span data-id="234" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">CIS Controls v8</span>
+                <span data-id="235" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">OWASP</span>
+                <span data-id="236" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">CSA Z246.1</span>
+              </div>
+            </div>
+
+            <!-- Tools -->
+            <div data-id="237" class="fade-up">
+              <h3 data-id="238" class="text-lg font-bold text-canola mb-4 flex items-center gap-2">
+                <i data-id="239" data-lucide="wrench" class="w-5 h-5"></i>
+                <span data-id="240" data-en="Tools" data-fr="Outils" data-es="Herramientas">Tools</span>
+              </h3>
+              <div data-id="241" class="flex flex-wrap gap-2">
+                <span data-id="242" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Nmap</span>
+                <span data-id="243" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Metasploit</span>
+                <span data-id="244" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Burp Suite</span>
+                <span data-id="245" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Wireshark</span>
+                <span data-id="246" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Nessus</span>
+                <span data-id="247" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Microsoft Defender</span>
+                <span data-id="248" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">Azure Security Center</span>
+                <span data-id="249" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2">CrowdStrike</span>
+              </div>
+            </div>
+
+            <!-- Languages (full width) -->
+            <div data-id="250" class="fade-up md:col-span-2">
+              <h3 data-id="251" class="text-lg font-bold text-canola mb-4 flex items-center gap-2">
+                <i data-id="252" data-lucide="languages" class="w-5 h-5"></i>
+                <span data-id="253" data-en="Languages" data-fr="Langues" data-es="Idiomas">Languages</span>
+              </h3>
+              <div data-id="254" class="flex flex-wrap gap-2">
+                <span data-id="255" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2" data-en="English (Native/Fluent)" data-fr="Anglais (Natif/Courant)" data-es="Inglés (Nativo/Fluido)">English (Native/Fluent)</span>
+                <span data-id="256" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2" data-en="French (Full Professional)" data-fr="Français (Professionnel complet)" data-es="Francés (Profesional completo)">French (Full Professional)</span>
+                <span data-id="257" class="skill-pill text-sm bg-prairie-night/60 border border-canola/40 text-horizon rounded-full px-4 py-2" data-en="Spanish (Professional)" data-fr="Espagnol (Professionnel)" data-es="Español (Profesional)">Spanish (Professional)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROJECTS / CASE STUDIES ===== -->
+      <section data-id="258" id="projects-p7r1" class="py-20 md:py-28 bg-prairie-night">
+        <div data-id="259" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="260" class="text-center mb-14 fade-up">
+            <p data-id="261" class="section-label mb-3" data-en="Case Studies" data-fr="Études de cas" data-es="Estudios de caso">Case Studies</p>
+            <h2 data-id="262" class="text-3xl md:text-4xl font-bold text-horizon mb-4" data-en="Selected Engagements" data-fr="Mandats sélectionnés" data-es="Encargos seleccionados">Selected Engagements</h2>
+            <p data-id="263" class="text-muted-blue max-w-xl mx-auto" data-en="Anonymized for client confidentiality." data-fr="Anonymisés pour la confidentialité des clients." data-es="Anonimizados por confidencialidad del cliente.">Anonymized for client confidentiality.</p>
+          </div>
+
+          <div data-id="264" class="flex flex-col gap-6">
+            <!-- Case Study 1 -->
+            <div data-id="265" class="fade-up gold-glow bg-deep-sky rounded-card p-6 md:p-8 card-gold-border">
+              <div data-id="266" class="flex flex-wrap items-center gap-3 mb-4">
+                <span data-id="267" class="inline-flex items-center gap-1 bg-canola/15 text-canola text-xs font-semibold px-3 py-1.5 rounded-full border border-canola/30" data-en="Vulnerability Assessment" data-fr="Évaluation des vulnérabilités" data-es="Evaluación de vulnerabilidades">Vulnerability Assessment</span>
+              </div>
+              <h3 data-id="268" class="text-lg font-bold text-horizon mb-2" data-en="Alberta Professional Services Firm — 45 employees" data-fr="Cabinet de services professionnels albertains — 45 employés" data-es="Firma de servicios profesionales de Alberta — 45 empleados">Alberta Professional Services Firm — 45 employees</h3>
+              <p data-id="269" class="text-muted-blue leading-relaxed text-sm mb-4" data-en="Identified 3 critical and 7 high-severity vulnerabilities across the client's network and cloud environment. Delivered a prioritized remediation roadmap. All critical findings resolved within 30 days of report delivery." data-fr="Identification de 3 vulnérabilités critiques et 7 de haute sévérité dans le réseau et l'environnement cloud du client. Feuille de route de remédiation priorisée livrée. Toutes les vulnérabilités critiques résolues dans les 30 jours." data-es="Identificación de 3 vulnerabilidades críticas y 7 de alta severidad en la red y entorno cloud del cliente. Hoja de ruta de remediación priorizada entregada. Todos los hallazgos críticos resueltos en 30 días.">Identified 3 critical and 7 high-severity vulnerabilities across the client's network and cloud environment. Delivered a prioritized remediation roadmap. All critical findings resolved within 30 days of report delivery.</p>
+              <span data-id="270" class="inline-flex items-center gap-1 bg-sage/15 text-sage text-xs font-semibold px-3 py-1.5 rounded-full border border-sage/30">✅ 10 critical/high findings remediated</span>
+            </div>
+
+            <!-- Case Study 2 -->
+            <div data-id="271" class="fade-up gold-glow bg-deep-sky rounded-card p-6 md:p-8 card-gold-border">
+              <div data-id="272" class="flex flex-wrap items-center gap-3 mb-4">
+                <span data-id="273" class="inline-flex items-center gap-1 bg-canola/15 text-canola text-xs font-semibold px-3 py-1.5 rounded-full border border-canola/30" data-en="Cloud Security Setup" data-fr="Configuration de la sécurité infonuagique" data-es="Configuración de seguridad en la nube">Cloud Security Setup</span>
+              </div>
+              <h3 data-id="274" class="text-lg font-bold text-horizon mb-2" data-en="Calgary Technology Startup — 22 employees" data-fr="Startup technologique de Calgary — 22 employés" data-es="Startup tecnológica de Calgary — 22 empleados">Calgary Technology Startup — 22 employees</h3>
+              <p data-id="275" class="text-muted-blue leading-relaxed text-sm mb-4" data-en="Audited AWS environment with 14 misconfigured services. Implemented least-privilege IAM policies, enabled CloudTrail logging, and delivered a cloud security baseline. Reduced attack surface by eliminating all critical exposures." data-fr="Audit d'un environnement AWS avec 14 services mal configurés. Mise en œuvre de politiques IAM à moindre privilège, activation de la journalisation CloudTrail et livraison d'une base de référence de sécurité infonuagique." data-es="Auditoría de entorno AWS con 14 servicios mal configurados. Implementación de políticas IAM de mínimo privilegio, habilitación de registro CloudTrail y entrega de una línea base de seguridad en la nube.">Audited AWS environment with 14 misconfigured services. Implemented least-privilege IAM policies, enabled CloudTrail logging, and delivered a cloud security baseline. Reduced attack surface by eliminating all critical exposures.</p>
+              <span data-id="276" class="inline-flex items-center gap-1 bg-sage/15 text-sage text-xs font-semibold px-3 py-1.5 rounded-full border border-sage/30">✅ 14 misconfigurations resolved</span>
+            </div>
+
+            <!-- Case Study 3 -->
+            <div data-id="277" class="fade-up gold-glow bg-deep-sky rounded-card p-6 md:p-8 card-gold-border">
+              <div data-id="278" class="flex flex-wrap items-center gap-3 mb-4">
+                <span data-id="279" class="inline-flex items-center gap-1 bg-canola/15 text-canola text-xs font-semibold px-3 py-1.5 rounded-full border border-canola/30" data-en="Security Awareness Training" data-fr="Formation en sensibilisation à la sécurité" data-es="Capacitación en concientización sobre seguridad">Security Awareness Training</span>
+              </div>
+              <h3 data-id="280" class="text-lg font-bold text-horizon mb-2" data-en="Airdrie Municipal Organization — 80 staff" data-fr="Organisation municipale d'Airdrie — 80 employés" data-es="Organización municipal de Airdrie — 80 empleados">Airdrie Municipal Organization — 80 staff</h3>
+              <p data-id="281" class="text-muted-blue leading-relaxed text-sm mb-4" data-en="Delivered a phishing simulation (28% initial click rate) followed by a targeted 2-hour awareness workshop. Follow-up simulation showed click rate drop to 6%. Staff reported higher confidence in identifying suspicious communications." data-fr="Simulation de phishing (taux de clic initial de 28 %) suivie d'un atelier de sensibilisation ciblé de 2 heures. La simulation de suivi a montré une baisse du taux de clic à 6 %." data-es="Simulación de phishing (tasa de clics inicial del 28%) seguida de un taller de concientización dirigido de 2 horas. La simulación de seguimiento mostró una reducción de la tasa de clics al 6%.">Delivered a phishing simulation (28% initial click rate) followed by a targeted 2-hour awareness workshop. Follow-up simulation showed click rate drop to 6%. Staff reported higher confidence in identifying suspicious communications.</p>
+              <span data-id="282" class="inline-flex items-center gap-1 bg-sage/15 text-sage text-xs font-semibold px-3 py-1.5 rounded-full border border-sage/30">✅ Phishing click rate reduced by 79%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WHY WORK WITH ME ===== -->
+      <section data-id="283" id="why-w8f2" class="py-20 md:py-28 bg-deep-sky">
+        <div data-id="284" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="285" class="text-center mb-14 fade-up">
+            <p data-id="286" class="section-label mb-3" data-en="The Difference" data-fr="La différence" data-es="La diferencia">The Difference</p>
+            <h2 data-id="287" class="text-3xl md:text-4xl font-bold text-horizon mb-4" data-en="Why Work With Me" data-fr="Pourquoi travailler avec moi" data-es="Por qué trabajar conmigo">Why Work With Me</h2>
+          </div>
+
+          <div data-id="288" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Column 1 -->
+            <div data-id="289" class="fade-up gold-glow bg-prairie-night rounded-card p-6 md:p-8 text-center">
+              <div data-id="290" class="text-5xl mb-5">👤</div>
+              <h3 data-id="291" class="text-lg font-bold text-horizon mb-3" data-en="You Work With Me Directly" data-fr="Vous travaillez directement avec moi" data-es="Trabaja directamente conmigo">You Work With Me Directly</h3>
+              <p data-id="292" class="text-muted-blue text-sm leading-relaxed" data-en="No account managers. No junior handoffs. I personally conduct every assessment, write every report, and deliver every training session." data-fr="Pas de gestionnaires. Pas de juniors. J'effectue personnellement chaque évaluation, rédige chaque rapport et dispense chaque formation." data-es="Sin gerentes. Sin transferencias. Realizo personalmente cada evaluación, redacto cada informe y dicto cada capacitación.">No account managers. No junior handoffs. I personally conduct every assessment, write every report, and deliver every training session.</p>
+            </div>
+
+            <!-- Column 2 -->
+            <div data-id="293" class="fade-up gold-glow bg-prairie-night rounded-card p-6 md:p-8 text-center">
+              <div data-id="294" class="text-5xl mb-5">💰</div>
+              <h3 data-id="295" class="text-lg font-bold text-horizon mb-3" data-en="Fixed Scope, Flat Fees" data-fr="Portée définie, honoraires forfaitaires" data-es="Alcance fijo, tarifas planas">Fixed Scope, Flat Fees</h3>
+              <p data-id="296" class="text-muted-blue text-sm leading-relaxed" data-en="You know the price before we start. No hourly billing surprises, no scope creep, no upsells. Clear deliverables, clear timeline, clear price." data-fr="Vous connaissez le prix avant le début. Pas de surprises horaires, pas de dérive de portée, pas de ventes additionnelles." data-es="Usted conoce el precio antes de comenzar. Sin sorpresas por facturación por hora, sin expansión del alcance, sin ventas adicionales.">You know the price before we start. No hourly billing surprises, no scope creep, no upsells. Clear deliverables, clear timeline, clear price.</p>
+            </div>
+
+            <!-- Column 3 -->
+            <div data-id="297" class="fade-up gold-glow bg-prairie-night rounded-card p-6 md:p-8 text-center">
+              <div data-id="298" class="text-5xl mb-5">🌎</div>
+              <h3 data-id="299" class="text-lg font-bold text-horizon mb-3" data-en="Alberta-Based, Trilingual" data-fr="Basé en Alberta, trilingue" data-es="Con base en Alberta, trilingüe">Alberta-Based, Trilingual</h3>
+              <p data-id="300" class="text-muted-blue text-sm leading-relaxed" data-en="Based in Airdrie and Calgary. Available on-site across Alberta and remotely across Canada. Fully bilingual in English and French, with service in Spanish." data-fr="Basé à Airdrie et Calgary. Disponible en personne en Alberta et à distance partout au Canada. Bilingue anglais-français, avec service en espagnol." data-es="Con base en Airdrie y Calgary. Disponible en persona en Alberta y de forma remota en todo Canadá. Bilingüe en inglés y francés, con servicio en español.">Based in Airdrie and Calgary. Available on-site across Alberta and remotely across Canada. Fully bilingual in English and French, with service in Spanish.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section data-id="301" id="contact-c9q5" class="py-20 md:py-28 bg-prairie-night">
+        <div data-id="302" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="303" class="text-center mb-14 fade-up">
+            <p data-id="304" class="section-label mb-3" data-en="Get in Touch" data-fr="Contactez-moi" data-es="Contáctame">Get in Touch</p>
+            <h2 data-id="305" class="text-3xl md:text-4xl font-bold text-horizon mb-4" data-en="Let's Talk About Your Security." data-fr="Parlons de votre sécurité." data-es="Hablemos sobre su seguridad.">Let's Talk About Your Security.</h2>
+            <p data-id="306" class="text-muted-blue max-w-2xl mx-auto" data-en="Book a free 30-minute discovery call. No commitment — just an honest conversation about where your business stands and how I can help." data-fr="Réservez un appel découverte gratuit de 30 minutes. Sans engagement — juste une conversation honnête." data-es="Reserve una llamada de descubrimiento gratuita de 30 minutos. Sin compromiso — solo una conversación honesta.">Book a free 30-minute discovery call. No commitment — just an honest conversation about where your business stands and how I can help.</p>
+          </div>
+
+          <div data-id="307" class="flex flex-col lg:flex-row gap-10">
+            <!-- LEFT: Contact Form -->
+            <div data-id="308" class="flex-1 fade-up">
+              <form data-id="309" id="contact-form-f3g7" class="space-y-5" novalidate>
+                <div data-id="310">
+                  <label data-id="311" class="block text-sm font-medium text-horizon mb-1.5" data-en="Your Name" data-fr="Votre nom" data-es="Su nombre">Your Name</label>
+                  <input data-id="312" type="text" id="form-name-n4h2" class="form-input" required data-en="Your Name" data-fr="Votre nom" data-es="Su nombre" placeholder="Your Name" />
+                  <p data-id="313" class="text-red-400 text-xs mt-1 hidden" id="name-error-e1">Required</p>
+                </div>
+                <div data-id="314">
+                  <label data-id="315" class="block text-sm font-medium text-horizon mb-1.5" data-en="Your Email" data-fr="Votre courriel" data-es="Su correo electrónico">Your Email</label>
+                  <input data-id="316" type="email" id="form-email-m5j3" class="form-input" required placeholder="you@company.com" />
+                  <p data-id="317" class="text-red-400 text-xs mt-1 hidden" id="email-error-e2">Valid email required</p>
+                </div>
+                <div data-id="318">
+                  <label data-id="319" class="block text-sm font-medium text-horizon mb-1.5" data-en="Your Company" data-fr="Votre entreprise" data-es="Su empresa">Your Company</label>
+                  <input data-id="320" type="text" id="form-company-c6k4" class="form-input" data-en="Your Company" data-fr="Votre entreprise" data-es="Su empresa" placeholder="Your Company" />
+                </div>
+                <div data-id="321">
+                  <label data-id="322" class="block text-sm font-medium text-horizon mb-1.5" data-en="Service Needed" data-fr="Service souhaité" data-es="Servicio necesario">Service Needed</label>
+                  <select data-id="323" id="form-service-s7l5" class="form-input cursor-pointer">
+                    <option data-id="324" value="" data-en="Select a service..." data-fr="Sélectionnez un service..." data-es="Seleccione un servicio...">Select a service...</option>
+                    <option data-id="325" value="vuln" data-en="Vulnerability Assessment" data-fr="Évaluation des vulnérabilités" data-es="Evaluación de vulnerabilidades">Vulnerability Assessment</option>
+                    <option data-id="326" value="pentest" data-en="Penetration Testing" data-fr="Test d'intrusion" data-es="Pruebas de penetración">Penetration Testing</option>
+                    <option data-id="327" value="cloud" data-en="Cloud Security Setup" data-fr="Configuration de la sécurité infonuagique" data-es="Configuración de seguridad en la nube">Cloud Security Setup</option>
+                    <option data-id="328" value="training" data-en="Security Awareness Training" data-fr="Formation en sensibilisation à la sécurité" data-es="Capacitación en concientización sobre seguridad">Security Awareness Training</option>
+                    <option data-id="329" value="incident" data-en="Incident Response Readiness" data-fr="Préparation à la réponse aux incidents" data-es="Preparación para respuesta a incidentes">Incident Response Readiness</option>
+                    <option data-id="330" value="compliance" data-en="Compliance Consulting" data-fr="Conseil en conformité" data-es="Consultoría de cumplimiento normativo">Compliance Consulting</option>
+                    <option data-id="331" value="notsure" data-en="Not Sure Yet" data-fr="Pas encore sûr" data-es="Aún no estoy seguro">Not Sure Yet</option>
+                  </select>
+                </div>
+                <div data-id="332">
+                  <label data-id="333" class="block text-sm font-medium text-horizon mb-1.5" data-en="Message" data-fr="Message" data-es="Mensaje">Message</label>
+                  <textarea data-id="334" id="form-message-m8p6" class="form-input min-h-[120px] resize-y" rows="4" data-en="Tell me about your security needs..." data-fr="Parlez-moi de vos besoins en sécurité..." data-es="Cuénteme sobre sus necesidades de seguridad..." placeholder="Tell me about your security needs..."></textarea>
+                </div>
+                <button data-id="335" type="submit" id="form-submit-s9q7" class="w-full sm:w-auto bg-canola hover:bg-canola-dark text-prairie-night font-bold text-base px-8 py-3.5 rounded-btn transition-colors min-h-[48px] flex items-center justify-center gap-2">
+                  <i data-id="336" data-lucide="send" class="w-5 h-5"></i>
+                  <span data-id="337" data-en="Send Message" data-fr="Envoyer" data-es="Enviar">Send Message</span>
+                </button>
+              </form>
+              <!-- Success message -->
+              <div data-id="338" id="form-success-s1a2" class="hidden mt-6 bg-sage/15 border border-sage/40 rounded-card p-5 text-sage text-sm font-medium" data-en="✅ Message sent! I'll respond within 1 business day." data-fr="✅ Message envoyé ! Je répondrai dans un jour ouvrable." data-es="✅ ¡Mensaje enviado! Responderé en un día hábil.">✅ Message sent! I'll respond within 1 business day.</div>
+            </div>
+
+            <!-- RIGHT: Contact Details -->
+            <div data-id="339" class="lg:w-[380px] flex-shrink-0 fade-up">
+              <div data-id="340" class="space-y-4">
+                <!-- Title Badge -->
+                <div data-id="341" class="bg-deep-sky rounded-card p-5 flex items-center gap-4 gold-glow">
+                  <div data-id="342" class="w-12 h-12 rounded-full bg-canola/10 flex items-center justify-center flex-shrink-0">
+                    <i data-id="343" data-lucide="user" class="w-5 h-5 text-canola"></i>
+                  </div>
+                  <div data-id="344">
+                    <p data-id="345" class="text-sm text-muted-blue" data-en="Title" data-fr="Titre" data-es="Título">Title</p>
+                    <p data-id="346" class="text-horizon font-semibold" data-en="Bruno Mawusse | Founder &amp; Owner" data-fr="Bruno Mawusse | Fondateur et propriétaire" data-es="Bruno Mawusse | Fundador y propietario">Bruno Mawusse | Founder &amp; Owner</p>
+                  </div>
+                </div>
+
+                <div data-id="347" class="bg-deep-sky rounded-card p-5 flex items-center gap-4 gold-glow">
+                  <div data-id="348" class="w-12 h-12 rounded-full bg-canola/10 flex items-center justify-center flex-shrink-0">
+                    <i data-id="349" data-lucide="phone" class="w-5 h-5 text-canola"></i>
+                  </div>
+                  <div data-id="350">
+                    <p data-id="351" class="text-sm text-muted-blue" data-en="Phone" data-fr="Téléphone" data-es="Teléfono">Phone</p>
+                    <p data-id="352" class="text-horizon font-semibold">(403) 903-7768</p>
+                  </div>
+                </div>
+
+                <div data-id="353" class="bg-deep-sky rounded-card p-5 flex items-center gap-4 gold-glow">
+                  <div data-id="354" class="w-12 h-12 rounded-full bg-canola/10 flex items-center justify-center flex-shrink-0">
+                    <i data-id="355" data-lucide="mail" class="w-5 h-5 text-canola"></i>
+                  </div>
+                  <div data-id="356">
+                    <p data-id="357" class="text-sm text-muted-blue" data-en="Email" data-fr="Courriel" data-es="Correo electrónico">Email</p>
+                    <p data-id="358" class="text-horizon font-semibold">info@prairiesentinel.ca</p>
+                  </div>
+                </div>
+
+                <div data-id="359" class="bg-deep-sky rounded-card p-5 flex items-center gap-4 gold-glow">
+                  <div data-id="360" class="w-12 h-12 rounded-full bg-canola/10 flex items-center justify-center flex-shrink-0">
+                    <i data-id="361" data-lucide="globe" class="w-5 h-5 text-canola"></i>
+                  </div>
+                  <div data-id="362">
+                    <p data-id="363" class="text-sm text-muted-blue" data-en="Website" data-fr="Site web" data-es="Sitio web">Website</p>
+                    <p data-id="364" class="text-horizon font-semibold">www.prairiesentinel.ca</p>
+                  </div>
+                </div>
+
+                <div data-id="365" class="bg-deep-sky rounded-card p-5 flex items-center gap-4 gold-glow">
+                  <div data-id="366" class="w-12 h-12 rounded-full bg-canola/10 flex items-center justify-center flex-shrink-0">
+                    <i data-id="367" data-lucide="map-pin" class="w-5 h-5 text-canola"></i>
+                  </div>
+                  <div data-id="368">
+                    <p data-id="369" class="text-sm text-muted-blue" data-en="Location" data-fr="Emplacement" data-es="Ubicación">Location</p>
+                    <p data-id="370" class="text-horizon font-semibold">Calgary &amp; Airdrie, Alberta, Canada</p>
+                  </div>
+                </div>
+
+                <!-- LinkedIn button -->
+                <a data-id="371" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 w-full bg-[#0A66C2] hover:bg-[#004182] text-white font-semibold text-base px-6 py-3.5 rounded-btn transition-colors min-h-[48px]">
+                  <i data-id="372" data-lucide="linkedin" class="w-5 h-5"></i>
+                  <span data-id="373" data-en="Connect on LinkedIn" data-fr="Se connecter sur LinkedIn" data-es="Conectar en LinkedIn">Connect on LinkedIn</span>
+                </a>
+
+                <p data-id="374" class="text-xs text-muted-blue text-center mt-4 leading-relaxed" data-en="Available for on-site engagements in Alberta and remote engagements across Canada." data-fr="Disponible pour des mandats en personne en Alberta et à distance partout au Canada." data-es="Disponible para encargos en persona en Alberta y remotos en todo Canadá.">Available for on-site engagements in Alberta and remote engagements across Canada.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer data-id="375" class="bg-footer-bg py-12 border-t border-deep-sky/40">
+      <div data-id="376" class="max-w-7xl mx-auto px-5 md:px-8">
+        <div data-id="377" class="flex flex-col md:flex-row items-center justify-between gap-8 mb-8">
+          <!-- Left: Logo + Name -->
+          <div data-id="378" class="flex items-center gap-3">
+            <svg data-id="379" class="w-8 h-8 meridian-eye" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Meridian Eye Logo">
+              <ellipse data-id="380" cx="24" cy="24" rx="22" ry="13" stroke="#E8960A" stroke-width="2.5" fill="none"/>
+              <circle data-id="381" cx="24" cy="24" r="7" fill="#E8960A" opacity="0.9"/>
+              <circle data-id="382" cx="24" cy="24" r="3.5" fill="#050F1A"/>
+              <line data-id="383" x1="2" y1="24" x2="46" y2="24" stroke="#FAFAF9" stroke-width="0.7" opacity="0.4"/>
+            </svg>
+            <span data-id="384" class="text-horizon font-semibold text-sm" data-en="Bruno Mawusse — Founder &amp; Owner | Prairie Sentinel Cybersecurity" data-fr="Bruno Mawusse — Fondateur et propriétaire | Prairie Sentinel Cybersecurity" data-es="Bruno Mawusse — Fundador y propietario | Prairie Sentinel Cybersecurity">Bruno Mawusse — Founder &amp; Owner | Prairie Sentinel Cybersecurity</span>
+          </div>
+
+          <!-- Center: Tagline -->
+          <p data-id="385" class="text-muted-blue text-sm font-medium italic" data-en="Independent. Precise. Accountable." data-fr="Indépendant. Précis. Responsable." data-es="Independiente. Preciso. Responsable.">Independent. Precise. Accountable.</p>
+
+          <!-- Right: Quick links + Lang -->
+          <div data-id="386" class="flex items-center gap-4">
+            <a data-id="387" href="#services-s4v8" class="text-muted-blue hover:text-canola text-xs transition-colors" data-en="Services" data-fr="Services" data-es="Servicios">Services</a>
+            <a data-id="388" href="#contact-c9q5" class="text-muted-blue hover:text-canola text-xs transition-colors" data-en="Contact" data-fr="Contact" data-es="Contacto">Contact</a>
+            <div data-id="389" class="flex items-center gap-1">
+              <button data-id="390" class="lang-pill text-[10px] font-semibold px-2 py-1 rounded-full border border-canola/40 text-horizon active" data-lang="en">EN</button>
+              <button data-id="391" class="lang-pill text-[10px] font-semibold px-2 py-1 rounded-full border border-muted-blue/40 text-muted-blue" data-lang="fr">FR</button>
+              <button data-id="392" class="lang-pill text-[10px] font-semibold px-2 py-1 rounded-full border border-muted-blue/40 text-muted-blue" data-lang="es">ES</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div data-id="393" class="border-t border-deep-sky/30 pt-6 text-center space-y-2">
+          <p data-id="394" class="text-muted-blue text-xs" data-en="© 2026 Bruno Mawusse — Founder &amp; Owner | Prairie Sentinel Cybersecurity | Calgary &amp; Airdrie, Alberta, Canada | EN · FR · ES" data-fr="© 2026 Bruno Mawusse — Fondateur et propriétaire | Prairie Sentinel Cybersecurity | Calgary et Airdrie, Alberta, Canada | EN · FR · ES" data-es="© 2026 Bruno Mawusse — Fundador y propietario | Prairie Sentinel Cybersecurity | Calgary y Airdrie, Alberta, Canada | EN · FR · ES">© 2026 Bruno Mawusse — Founder &amp; Owner | Prairie Sentinel Cybersecurity | Calgary &amp; Airdrie, Alberta, Canada | EN · FR · ES</p>
+          <p data-id="395" class="text-muted-blue/60 text-[11px]" data-en="Services: Vulnerability Assessment · Penetration Testing · Cloud Security · Awareness Training · Incident Response · Compliance" data-fr="Services : Évaluation des vulnérabilités · Test d'intrusion · Sécurité infonuagique · Formation de sensibilisation · Réponse aux incidents · Conformité" data-es="Servicios: Evaluación de vulnerabilidades · Pruebas de penetración · Seguridad en la nube · Capacitación · Respuesta a incidentes · Cumplimiento">Services: Vulnerability Assessment · Penetration Testing · Cloud Security · Awareness Training · Incident Response · Compliance</p>
+          <p data-id="396" class="text-muted-blue/40 text-[11px] mt-3">Made by Copilot</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // === Guard Lucide ===
+      if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
+        lucide.createIcons();
+      }
+
+      // === LANGUAGE SYSTEM ===
+      let currentLang = localStorage.getItem('bm-lang') || 'en';
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('bm-lang', lang);
+
+        // Update all elements with data-[lang] attributes
+        document.querySelectorAll('[data-en]').forEach(function(el) {
+          var text = el.getAttribute('data-' + lang);
+          if (text) {
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+              el.placeholder = text;
+            } else if (el.tagName === 'OPTION') {
+              el.textContent = text;
+            } else {
+              el.textContent = text;
+            }
+          }
+        });
+
+        // Update lang pills
+        document.querySelectorAll('.lang-pill, .lang-pill-mobile').forEach(function(pill) {
+          if (pill.dataset.lang === lang) {
+            pill.classList.add('active');
+            pill.style.background = 'var(--canola)';
+            pill.style.color = 'var(--prairie-night)';
+            pill.style.borderColor = 'var(--canola)';
+          } else {
+            pill.classList.remove('active');
+            pill.style.background = 'transparent';
+            pill.style.color = 'var(--muted-blue)';
+            pill.style.borderColor = 'rgba(126,170,191,0.4)';
+          }
+        });
+
+        // Update html lang
+        document.documentElement.lang = lang;
+      }
+
+      // Lang pill click handlers
+      document.querySelectorAll('.lang-pill, .lang-pill-mobile').forEach(function(pill) {
+        pill.addEventListener('click', function() {
+          setLanguage(this.dataset.lang);
+        });
+      });
+
+      // Init language
+      setLanguage(currentLang);
+
+      // === MOBILE MENU ===
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn-h3x8');
+      var mobileMenu = document.getElementById('mobile-menu-m4y7');
+      var mobileMenuClose = document.getElementById('mobile-menu-close-c2r5');
+
+      if (mobileMenuBtn && mobileMenu && mobileMenuClose) {
+        mobileMenuBtn.addEventListener('click', function() {
+          mobileMenu.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        });
+        mobileMenuClose.addEventListener('click', function() {
+          mobileMenu.classList.add('hidden');
+          document.body.style.overflow = '';
+        });
+        // Close on nav link click
+        document.querySelectorAll('.mobile-nav-link').forEach(function(link) {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+          });
+        });
+      }
+
+      // === STICKY NAV SHRINK ===
+      var navbar = document.getElementById('navbar-b7x1');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 80) {
+          navbar.classList.add('nav-shrunk');
+        } else {
+          navbar.classList.remove('nav-shrunk');
+        }
+      });
+
+      // === SCROLLSPY ===
+      var sections = document.querySelectorAll('section[id]');
+      var navLinks = document.querySelectorAll('.nav-link');
+
+      function updateScrollspy() {
+        var scrollPos = window.scrollY + 120;
+        sections.forEach(function(section) {
+          var top = section.offsetTop;
+          var height = section.offsetHeight;
+          var id = section.id;
+          if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach(function(link) {
+              link.classList.remove('active');
+              if (link.getAttribute('data-section') === id || link.getAttribute('href') === '#' + id) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', updateScrollspy);
+      updateScrollspy();
+
+      // === INTERSECTION OBSERVER — FADE UP ===
+      var fadeObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.fade-up').forEach(function(el) {
+        fadeObserver.observe(el);
+      });
+
+      // === ANIMATED COUNTERS ===
+      var counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            var target = parseInt(el.dataset.target, 10);
+            var current = 0;
+            var step = Math.max(1, Math.floor(target / 30));
+            var interval = setInterval(function() {
+              current += step;
+              if (current >= target) {
+                current = target;
+                clearInterval(interval);
+              }
+              el.textContent = current;
+            }, 50);
+            counterObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll('.counter').forEach(function(el) {
+        counterObserver.observe(el);
+      });
+
+      // === PARTICLE FIELD (CSS/JS, no external lib) ===
+      var particleContainer = document.getElementById('particle-container-p1k3');
+      if (particleContainer) {
+        for (var i = 0; i < 50; i++) {
+          var p = document.createElement('div');
+          p.classList.add('particle');
+          var size = Math.random() * 3 + 1;
+          var isGold = Math.random() > 0.5;
+          p.style.width = size + 'px';
+          p.style.height = size + 'px';
+          p.style.background = isGold ? '#E8960A' : 'rgba(250,250,249,0.7)';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.top = (Math.random() * 100 + 100) + '%';
+          p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+          p.style.animationDelay = (Math.random() * 15) + 's';
+          particleContainer.appendChild(p);
+        }
+      }
+
+      // === CONTACT FORM ===
+      var contactForm = document.getElementById('contact-form-f3g7');
+      var formSuccess = document.getElementById('form-success-s1a2');
+      var nameInput = document.getElementById('form-name-n4h2');
+      var emailInput = document.getElementById('form-email-m5j3');
+      var nameError = document.getElementById('name-error-e1');
+      var emailError = document.getElementById('email-error-e2');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var valid = true;
+
+          // Reset errors
+          nameInput.classList.remove('error');
+          emailInput.classList.remove('error');
+          nameError.classList.add('hidden');
+          emailError.classList.add('hidden');
+
+          // Validate name
+          if (!nameInput.value.trim()) {
+            nameInput.classList.add('error');
+            nameError.classList.remove('hidden');
+            valid = false;
+          }
+
+          // Validate email
+          var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+            emailInput.classList.add('error');
+            emailError.classList.remove('hidden');
+            valid = false;
+          }
+
+          if (!valid) return;
+
+          // Build mailto
+          var name = encodeURIComponent(nameInput.value.trim());
+          var company = encodeURIComponent(document.getElementById('form-company-c6k4').value.trim());
+          var service = encodeURIComponent(document.getElementById('form-service-s7l5').value);
+          var message = encodeURIComponent(document.getElementById('form-message-m8p6').value.trim());
+          var subject = encodeURIComponent('Portfolio Inquiry from ' + nameInput.value.trim());
+          var body = 'Name: ' + name + '%0D%0ACompany: ' + company + '%0D%0AService: ' + service + '%0D%0A%0D%0A' + message;
+
+          window.location.href = 'mailto:info@prairiesentinel.ca?subject=' + subject + '&body=' + body;
+
+          // Show success
+          formSuccess.classList.remove('hidden');
+          contactForm.reset();
+
+          // Reapply current language to placeholders
+          setTimeout(function() { setLanguage(currentLang); }, 100);
+        });
+      }
+
+      // Clear error on input
+      if (nameInput) {
+        nameInput.addEventListener('input', function() {
+          nameInput.classList.remove('error');
+          nameError.classList.add('hidden');
+        });
+      }
+      if (emailInput) {
+        emailInput.addEventListener('input', function() {
+          emailInput.classList.remove('error');
+          emailError.classList.add('hidden');
+        });
+      }
+    </script>
+  </body>
+</html>
